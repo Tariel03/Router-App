@@ -1,6 +1,8 @@
-import {Form} from "react-router-dom";
+import {Form, useActionData} from "react-router-dom";
+import {redirect} from "react-router";
 
 export default function Contact() {
+    const data = useActionData()
     return (
         <div className="contact">
         <h3>Contact us</h3>
@@ -11,9 +13,10 @@ export default function Contact() {
                 </label>
                 <label>
                     <span>Your message:</span>
-                    <textarea name = "messsage" required={true} />
+                    <textarea name = "message" required={true} />
                 </label>
                 <button type="submit">Submit</button>
+                {data && data.error && <p>{data.error}</p>}
             </Form>
         </div>
     )
@@ -28,5 +31,9 @@ export const contactAction = async ({request}) => {
     };
 
     console.log(submission);
-
+    //send post request
+    if(submission.message.length < 3){
+        return {error: "Message must be over 3 characters long"};
+    }
+    return redirect(`/help`);
 }
